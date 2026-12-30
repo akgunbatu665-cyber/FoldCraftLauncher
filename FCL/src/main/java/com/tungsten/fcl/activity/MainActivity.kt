@@ -1254,9 +1254,9 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
 
     private fun createBackground(): GradientDrawable {
         return GradientDrawable().apply {
-            setColor(Color.TRANSPARENT)
+            setColor(Color.parseColor("#C98A14"))
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = ConvertUtils.dip2px(this@MainActivity, 8f).toFloat()
+            cornerRadius = ConvertUtils.dip2px(this@MainActivity, 14f).toFloat()
             setStroke(
                 ConvertUtils.dip2px(this@MainActivity, 1f),
                 ThemeEngine.getInstance().getTheme().getColor2()
