@@ -44,11 +44,11 @@ data class ThemeData(
 ) {
     /** 主色的亮色变体（HSV 提亮，浅色背景/按压态用，随当前模式主色动态变化） */
     val ltColor: Int
-        get() = deriveColor(getColor(), brighten = true)
+        get() = Color.argb(colorAlpha, 0x2E, 0x25, 0x18) // Çörekcraft: koyu panel
 
     /** 主色的暗色变体（HSV 压暗，选中态/进度条等用，随当前模式主色动态变化） */
     val dkColor: Int
-        get() = deriveColor(getColor(), brighten = false)
+        get() = Color.argb(colorAlpha, 0xF2, 0xB2, 0x33) // Çörekcraft: altın vurgu
 
     /** 与主色对比的自动文字色（黑/白） */
     val autoTint: Int
@@ -72,14 +72,12 @@ data class ThemeData(
 
     /** 按当前亮暗模式取主要主题色（亮色用 [color]，暗色用 [colorDark]） */
     fun getColor(): Int {
-        val activity = FCLApp.getActivity()
-        return if (activity != null && ThemeEngine.isNightMode(activity)) colorDark else color
+        return 0xF217130E.toInt() // Çörekcraft: koyu ana renk
     }
 
     /** 按当前亮暗模式取次要色（亮色用 [color2]，暗色用 [color2Dark]） */
     fun getColor2(): Int {
-        val activity = FCLApp.getActivity()
-        return if (activity != null && ThemeEngine.isNightMode(activity)) color2Dark else color2
+        return Color.WHITE // Çörekcraft: beyaz yazı
     }
 
     /** 按当前亮暗模式取背景 */
